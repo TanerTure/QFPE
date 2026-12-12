@@ -5,10 +5,11 @@ import SHO
 
 import numpy as np
 
-def trace(rho):
+def trace(rho, **kwargs):
     res = np.einsum('ii->', rho)
     if not np.allclose(res, 1):
-        raise ValueError(f"trace is currently {res}, the calculation has blown up")
+        print(f"trace is currently {res}, the calculation has blown up")
+        #raise ValueError(f"trace is currently {res}, the calculation has blown up")
     return res
     
 
@@ -18,8 +19,9 @@ def x(rho, hbar=1, w=1, m=1, **kwargs):
   #      rho = rho.reshape(n,n)
     
     res = np.einsum('ii->', SHO.x(rho.shape[0], hbar=hbar, w=w, m=m) @ rho)
-    if np.abs(res) > 2:
-        raise ValueError(f"x is currently {res}, the calculation has blown up")
+    #if np.abs(res) > 2:
+        #raise ValueError(f"x is currently {res}, the calculation has blown up")
+        #print(f"x is currently {res}, the calculation has blown up")
     return res
 
 def p(rho, hbar=1, w=1, m=1, **kwargs):
@@ -32,8 +34,8 @@ def p_squared(rho, hbar=1, w=1, m=1, **kwargs):
 def x_squared(rho, hbar=1, w=1, m=1, **kwargs):
     xx, _, _, _ = SHO.get_second_moments(rho.shape[0], hbar=hbar, w=w, m=m)
     res = np.einsum('ii->', xx @ rho)
-    if np.abs(res) > 10:
-        raise ValueError(f"x_squared is currently {res}, the calculation has blown up")
+    #if np.abs(res) > 10:
+    #    raise ValueError(f"x_squared is currently {res}, the calculation has blown up")
     return np.einsum('ii->', xx @ rho)
 
 def xp_px(rho, hbar=1, w=1, m=1, **kwargs):

@@ -17,12 +17,18 @@ import propagate
 
 
 def main():
-    param_names = ["II"]
+    #param_names = ["I_0005"]
+    keys = list(params.params.keys())
+    #print(type(key
+    param_names = [keys[i] for i in range(len(keys)) if keys[i][0] == "1"]
+    #param_names = ["1Ac"]
+    print(param_names)
+    
     TD_funcs = Hams.TD_funcs
     funcs = [#Hams.GQFPE_int,
-            #Hams.GQFPE,
-           Hams.GQFPE_S,
-           Hams.GQFPE_SH,
+            Hams.GQFPE,
+           #Hams.GQFPE_S,
+           #Hams.GQFPE_SH,
            Hams.CL
             ]
     expect_funcs = expect.expect_funcs
@@ -31,7 +37,14 @@ def main():
     t_initial = 0
     
     for name in param_names:
-        with open(f"Data/initial_condition/{name}", "rb") as file:
+        initial_condition_name = name[0]
+        # initial_condition_name = name
+        # for i in range(len(name)):
+        #     if name[i] == "_":
+        #         initial_condition_name = name[:i]
+        #         break
+            
+        with open(f"Data/initial_condition/{initial_condition_name}", "rb") as file:
             rho = pickle.load(file)
       #  with open(f"test_file", "rb") as file:
       #      idx = "1"

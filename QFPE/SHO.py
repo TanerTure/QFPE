@@ -27,7 +27,7 @@ import math
 
 import numpy as np
 import numba
-import sympy as sp
+#import sympy as sp
 import matplotlib.pyplot as plt
 
 def a(n=100):
@@ -71,7 +71,7 @@ def a(n=100):
         raise ValueError("n should be 2 or greater")
     matrix = np.zeros((n, n), dtype=np.complex128)
     for i in range(n - 1):
-        matrix[i, i + 1] = sp.sqrt(i + 1)
+        matrix[i, i + 1] = np.sqrt(i + 1)
     return matrix
 
 

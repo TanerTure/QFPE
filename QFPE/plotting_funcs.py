@@ -123,6 +123,109 @@ def plot_expectations(times, all_expectations, legend=True, loc="lower right", c
     
     return fig, ax
 
+def plot_expectations_HEOM(times, all_expectations, legend=True, loc="lower right", colors = ["C7", "b", "g"],
+        shapes=["s", "o", "x"], fillstyles=["none", "none", "none"], save_name="test"):
+    '''
+    Plots L^2 error compared to HEOM and expectation values of 
+    :math:`\hat x, \hat p, \hat x^2, \hat p^2, \hat x \hat p + \hat p\hat x
+    '''
+    
+
+    y_labels = [
+            r"$\L^2$ error",
+            r"$\langle \hat q \rangle$",
+            r"$\langle \hat p \rangle$",
+            r"$\langle \hat q^2 \rangle - \langle \hat q \rangle^2 $",
+            r"$\langle \hat p^2\rangle -\langle \hat p \rangle^2$",
+            r"$\langle \hat q \hat p + \hat p \hat q \rangle$",
+            ]
+    #(12,8)
+    fig, ax = plt.subplots(3, 2, figsize=(10,7), sharex=True, constrained_layout=True)
+    for i in range(len(all_expectations)):
+        if i == 0:
+            labels = y_labels
+        else:
+            labels = [""] * 6
+        expectations = all_expectations[i]
+        
+        #expectations[0] = [expectations[0][i] - 1 for i in range(len(expectations[0]))] #commented out for diff
+        num_points = len(expectations[0])
+        x_var = [expectations[3][j] - expectations[1][j]**2 for j in range(num_points)]
+        p_var = [expectations[4][j] - expectations[2][j]**2 for j in range(num_points)]
+        expects_to_coord = {
+            (0,0):expectations[0],
+            (0,1):expectations[5],
+            (1,0):expectations[1],
+            (1,1):expectations[2],
+            (2,0):x_var,
+            (2,1):p_var
+            }
+        ##scientific formatting:
+        # for subax in expects_to_coord:
+        #     max_val = max([abs(expects_to_coord[subax][i]) for i in range(len(expects_to_coord[subax]))])
+        #     power = 0
+        #     while max_val * 10**(-power) < 1:
+        #         power -= 1
+        #     for j in range(len(expects_to_coord[subax])):
+        #         expects_to_coord[subax][j] = expects_to_coord[subax][j] * 10 ** (-power)
+        #     sci_formatter_new = functools.partial(sci_formatter, power=-power)
+        #     ax[subax].yaxis.set_major_formatter(ticker.FuncFormatter(sci_formatter_new))
+            #ax[subax].set_ylim(-.1,.1) 
+
+        ax[0][0].plot(times, expectations[0], colors[i]+shapes[i], markerfacecolor=colors[i], markerfacecoloralt="white",markeredgecolor=colors[i], fillstyle=fillstyles[i], label=labels[0], ms=4)
+    #produces correct scaling for remainder of ax besides trace
+        ax[0][1].plot(times, expectations[5], colors[i] + shapes[i], markerfacecolor=colors[i], markerfacecoloralt="white",markeredgecolor=colors[i], fillstyle=fillstyles[i], label=labels[5], markersize=4)
+        ax[1][0].plot(times, expectations[1], colors[i] + shapes[i], markerfacecolor=colors[i], markerfacecoloralt="white",markeredgecolor=colors[i], fillstyle=fillstyles[i], label=labels[1], markersize=4)
+        ax[1][1].plot(times, expectations[2], colors[i] + shapes[i], markerfacecolor=colors[i], markerfacecoloralt="white",markeredgecolor=colors[i], fillstyle=fillstyles[i], label=labels[2], markersize=4)
+         
+       # x_var = [expectations[3][j] - expectations[1][j]**2 for j in range(num_points)]
+        #x_var = expectations[3]
+        #print(x_var[0], "is <x^2>(0)")
+        ax[2][0].plot(times, x_var, colors[i] + shapes[i], markerfacecolor=colors[i], markerfacecoloralt="white", fillstyle=fillstyles[i], label=labels[3], ms=4)
+       # p_var = [expectations[4][j] - expectations[2][j]**2 for j in range(num_points)]
+        #p_var = expectations[4]
+        #print(p_var[0], "is <p^2>(0)")
+        ax[2][1].plot(times, p_var, colors[i] + shapes[i], markerfacecolor=colors[i], markerfacecoloralt="white", fillstyle=fillstyles[i], label=labels[4], ms=4)
+        #print(expectations[5][0], "is xp_px_0")
+         
+        
+    
+    # sci_formatter_new = functools.partial(sci_formatter,power=-pow_scaling)
+    # ax[0,0].yaxis.set_major_formatter(ticker.FuncFormatter(sci_formatter_new))
+    # ax[0,0].set_ylim(-1, 1)
+    
+
+
+
+    #ax[0][0].ticklabel_format(axis='y', style='plain', useOffset=False)
+    for i in range(len(ax[0])):
+        for j in range(len(ax)):
+    #         if j == 0 and i == 1:
+    #             #legend = ax[j][i].legend(fontsize=22, handlelength=0, edgecolor=None, facecolor=None, scatterpoints=0, handletextpad=0, loc="upper right")
+    #             legend = ax[j][i].legend(fontsize=22, handlelength=0, edgecolor=None, facecolor=None, scatterpoints=0, handletextpad=0, loc="lower right")
+    #         elif j == 2 and i == 0:
+    #             #legend = ax[j][i].legend(fontsize=22, handlelength=0, edgecolor=None, facecolor=None, scatterpoints=0, handletextpad=0, loc="center right")
+    #             #legend = ax[j][i].legend(fontsize=22, handlelength=0, edgecolor=None, facecolor=None, scatterpoints=0, handletextpad=0, loc="lower right")
+    #             legend = ax[j][i].legend(fontsize=22, handlelength=0, edgecolor=None, facecolor=None, scatterpoints=0, handletextpad=0, loc="upper right")
+    #         elif j == 1:
+    #             legend = ax[j][i].legend(fontsize=20, handlelength=0, edgecolor=None, facecolor=None, scatterpoints=0, handletextpad=0, loc="upper right")
+    #         elif j == 2 and i == 1:
+    #             legend = ax[j][i].legend(fontsize=22, handlelength=0, edgecolor=None, facecolor=None, scatterpoints=0, handletextpad=0, loc="lower right")
+    #         else:
+    #            legend = ax[j][i].legend(fontsize=22, handlelength=0, edgecolor=None, facecolor=None, scatterpoints=0, handletextpad=0)
+            legend = ax[j][i].legend(fontsize=22, handlelength=0, edgecolor=None, facecolor=None, scatterpoints=0, handletextpad=0)
+            for item in legend.legend_handles:
+                item.set_visible(False)
+            ax[j][i].tick_params(axis="both",labelsize=22)
+            ax[j][i].locator_params(axis="both", nbins=5)
+        if j == 2:
+            ax[j][i].set_xlabel(r"$t$", fontsize=23)
+    #ax[0][0].set_ylim(1-10**-7, 1+10**-7)
+    os.makedirs("Figures/expectations_HEOM", exist_ok=True)
+    fig.savefig(f"Figures/expectations_HEOM/{save_name}", dpi=300, bbox_inches='tight')
+    
+    return fig, ax
+
 def plot_uncertainty(times, all_expectations, legend=True, loc="lower right", colors = ["bo", "rs", "k^", "gx"],
         fillstyles=["none", "none", "none", "none"], save_name="test"):
     '''
