@@ -43,8 +43,8 @@ def run_solver(times, rho_0, solver, param_name):
     HEOM_rhos = []
     for rho in result.states:
         HEOM_rhos.append(rho.full())
-    os.makedirs(f"./QFPE/QFPE/Data/expectation_values/{param_name}/HEOM", exist_ok=True)
-    with open(f"./QFPE/QFPE/Data/expectation_values/{param_name}/HEOM/rho", "wb") as f:
+    os.makedirs(f"./Data/expectation_values/{param_name}/HEOM", exist_ok=True)
+    with open(f"./Data/expectation_values/{param_name}/HEOM/rho", "wb") as f:
         pickle.dump(HEOM_rhos, f)
 
 def calculate_expectations(param_name):
