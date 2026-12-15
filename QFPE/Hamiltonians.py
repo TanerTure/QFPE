@@ -5,7 +5,6 @@ import functools
 import numba
 import numpy as np
 import scipy
-import sympy as sp
 
 
 #import series
