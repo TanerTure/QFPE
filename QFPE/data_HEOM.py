@@ -23,8 +23,8 @@ def main():
         rho_0 = qutip_funcs.get_initial_condition(param_name[0])
         converged = False
         nsteps = [15000,15000, 15000]
-        Nks=[2,2,3] #3 ,12
-        max_depths = [2, 3, 3]
+        Nks=[3,4,4] #3 ,12
+        max_depths = [12, 12, 14]
         i = 0
         while not converged and i < len(max_depths):
             t_1 = time.perf_counter()
