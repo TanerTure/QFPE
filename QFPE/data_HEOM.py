@@ -15,18 +15,18 @@ import time
 def main():
     times = np.linspace(0, 40, 201)
     param_names = ["1Cc"]
-    prev_rho = None #pickle.load(open(f"./Data/expectation_values/{param_names[0]}/HEOM/rho", "rb"))[-1] #None
-    converged_max_depth = False
-    converged_Nks = False
+    prev_rho =  pickle.load(open(f"./Data/expectation_values/{param_names[0]}/HEOM/rho", "rb"))[-1] #None
     
     for param_name in param_names:
         rho_0 = qutip_funcs.get_initial_condition(param_name[0])
-        converged = False
+        converged = [True, False, True]
+        Nks=[4,4] #3 ,12
+        max_depths = [12, 16]
+        Nks = [4, 12]
+        max_depths = [12, 16]
         nsteps = [15000,15000, 15000]
-        Nks=[3,4,4] #3 ,12
-        max_depths = [12, 12, 14]
-        i = 0
-        while not converged and i < len(max_depths):
+        i = 1
+        while any(converged) == False and i < len(max_depths):
             t_1 = time.perf_counter()
             os.makedirs(f"./Data/log_files/{param_name}/HEOM", exist_ok= True)
             with open(f"./Data/log_files/{param_name}/HEOM/{Nks[i]}_{max_depths[i]}.txt", "w", encoding="utf-8") as file:
@@ -43,7 +43,10 @@ def main():
                 err =(np.linalg.norm(rhos[-1] - prev_rho)) /np.linalg.norm(rhos[-1])
                 print(np.linalg.norm(rhos[-1]))
                 print(np.linalg.norm(rhos[-1] - prev_rho))
-                converged = True if (err < .02) else False
+                for j, params in enumerate([nsteps, Nks, max_depths]):
+                    if params[i] - params[i - 1] > 0:
+                        if err < 0.02 : converged[j] = True
+                #converged = True if (err < .02) else False
                 with open(f"./Data/log_files/{param_name}/HEOM/{Nks[i]}_{max_depths[i]}.txt", "a", encoding="utf-8") as file:
                     output = f"Convergence is {converged}; error was {err}\n"
                     file.write(output)
