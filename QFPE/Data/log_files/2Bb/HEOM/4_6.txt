@@ -1,0 +1,2 @@
+attempting Nk = 4, max_depth = 6, nsteps = 15000
+Time taken was 132266.0335133809

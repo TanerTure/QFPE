@@ -1,0 +1,3 @@
+attempting Nk = 2, max_depth = 6, nsteps = 15000
+Convergence is [False, False, True]; error was 0.0003752556816124695
+Time taken was 12583.703036395018
