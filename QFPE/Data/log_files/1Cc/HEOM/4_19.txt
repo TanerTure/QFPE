@@ -1,0 +1,1 @@
+attempting Nk = 4, max_depth = 19, nsteps = 15000
